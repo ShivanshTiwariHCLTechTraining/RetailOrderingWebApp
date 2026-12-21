@@ -1,0 +1,31 @@
+<nav class="navbar">
+  <a class="brand" routerLink="/">Retail Ordering</a>
+
+  <div class="nav-links">
+    <a routerLink="/">Menu</a>
+
+    @if (!services.isLoggedIn()) {
+      <a routerLink="/Login">Login</a>
+      <a routerLink="/Signup">Sign Up</a>
+    } @else {
+      @if (services.getRole() === 'Customer') {
+        <a routerLink="/cart">Cart</a>
+      }
+
+      @if (services.getRole() === 'Admin') {
+        <a routerLink="/admin/brands">Brands</a>
+        <a routerLink="/admin/categories">Categories</a>
+        <a routerLink="/admin/packaging">Packaging</a>
+        <a routerLink="/admin/products">Products</a>
+        <a routerLink="/admin/orders">Orders</a>
+      }
+
+      <span class="user-name">{{ services.getFullName() }}</span>
+      <button type="button" (click)="logout()">Logout</button>
+    }
+  </div>
+</nav>
+
+<main class="container">
+  <router-outlet></router-outlet>
+</main>

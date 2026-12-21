@@ -1,0 +1,64 @@
+<div class="orders-page">
+  <h2>Manage Orders</h2>
+
+  @if (message) {
+    <p class="success">{{ message }}</p>
+  }
+
+  @if (errorMessage) {
+    <p class="error-banner">{{ errorMessage }}</p>
+  }
+
+  @if (orders.length === 0) {
+    <p>No orders found.</p>
+  } @else {
+    @for (o of orders; track o.orderId) {
+      <div class="order-card">
+        <div class="order-header">
+          <div>
+            <h3>Order #{{ o.orderId }}</h3>
+            <p class="order-meta">User ID: {{ o.userId }} | {{ o.createdAt | date:'medium' }}</p>
+          </div>
+
+          <div class="status-controls">
+            <select #statusSelect [value]="o.status" class="status-select">
+              @for (s of statuses; track s) {
+                <option [value]="s" [selected]="s === o.status">{{ s }}</option>
+              }
+            </select>
+            <button type="button" class="btn-update" (click)="updateStatus(o.orderId, statusSelect.value)">
+              Update
+            </button>
+          </div>
+        </div>
+
+        <p><strong>Delivery Address:</strong> {{ o.deliveryAddress }}</p>
+        <p><strong>Current Status:</strong> {{ o.status }}</p>
+        <p><strong>Total Amount:</strong> ₹{{ o.totalAmount }}</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Size</th>
+              <th>Quantity</th>
+              <th>Unit Price</th>
+              <th>Line Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of o.items; track item.orderItemId) {
+              <tr>
+                <td>{{ item.productName }}</td>
+                <td>{{ item.size }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₹{{ item.unitPrice }}</td>
+                <td>₹{{ item.lineTotal }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  }
+</div>

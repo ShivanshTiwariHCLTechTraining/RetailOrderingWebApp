@@ -1,0 +1,69 @@
+<div class="cart-page">
+  <h2>My Cart</h2>
+
+  @if (message) {
+    <p class="success">{{ message }}</p>
+  }
+
+  @if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  }
+
+  @if (cartItems.length === 0) {
+    <p>Your cart is empty. <a routerLink="/">Browse Menu</a></p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Size</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Line Total</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of cartItems; track item.cartItemId) {
+          <tr>
+            <td>{{ item.productName }}</td>
+            <td>{{ item.size }}</td>
+            <td>₹{{ item.price }}</td>
+            <td>
+              <button type="button" (click)="decreaseQty(item)">-</button>
+              <span class="qty">{{ item.quantity }}</span>
+              <button
+                type="button"
+                [disabled]="item.quantity >= item.stockQuantity"
+                (click)="increaseQty(item)"
+              >
+                +
+              </button>
+            </td>
+            <td>₹{{ item.lineTotal }}</td>
+            <td>
+              <button type="button" (click)="removeItem(item.cartItemId)">Remove</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <div class="cart-summary">
+      <h3>Total: ₹{{ totalAmount }}</h3>
+      <button type="button" (click)="clearCart()">Clear Cart</button>
+    </div>
+
+    <form [formGroup]="orderForm" (ngSubmit)="placeOrder()" class="checkout-form">
+      <div class="form-group">
+        <label>Delivery Address</label>
+        <textarea formControlName="deliveryAddress" rows="3" placeholder="Enter delivery address"></textarea>
+        @if (orderForm.get('deliveryAddress')?.touched && orderForm.get('deliveryAddress')?.invalid) {
+          <small class="error">Delivery address is required</small>
+        }
+      </div>
+
+      <button type="submit">Place Order</button>
+    </form>
+  }
+</div>

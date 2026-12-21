@@ -1,0 +1,76 @@
+<div class="admin-page">
+  <h2>Manage Categories</h2>
+
+  <form [formGroup]="categoryForm" (ngSubmit)="onSave()" class="admin-form">
+    <div class="form-group">
+      <label>Category Name</label>
+      <input type="text" formControlName="categoryName" placeholder="Enter category name" />
+      @if (categoryForm.get('categoryName')?.touched && categoryForm.get('categoryName')?.invalid) {
+        <small class="error">Category name is required</small>
+      }
+    </div>
+
+    <div class="checkbox-group">
+      <label>
+        <input type="checkbox" formControlName="isActive" />
+        Active
+      </label>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary">
+        @if (editId === -1) {
+          Add Category
+        } @else {
+          Update Category
+        }
+      </button>
+
+      @if (editId !== -1) {
+        <button type="button" class="btn-secondary" (click)="cancelEdit()">Cancel</button>
+      }
+    </div>
+  </form>
+
+  @if (message) {
+    <p class="success">{{ message }}</p>
+  }
+
+  @if (errorMessage) {
+    <p class="error-banner">{{ errorMessage }}</p>
+  }
+
+  @if (categories.length === 0) {
+    <p>No categories found.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Category Name</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (c of categories; track c.categoryId) {
+          <tr>
+            <td>{{ c.categoryId }}</td>
+            <td>{{ c.categoryName }}</td>
+            <td>
+              @if (c.isActive) {
+                <span class="status-active">Active</span>
+              } @else {
+                <span class="status-inactive">Inactive</span>
+              }
+            </td>
+            <td class="actions-cell">
+              <button type="button" class="btn-edit" (click)="onEdit(c)">Edit</button>
+              <button type="button" class="btn-delete" (click)="onDelete(c.categoryId)">Delete</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

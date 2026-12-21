@@ -1,0 +1,76 @@
+<div class="admin-page">
+  <h2>Manage Packaging Types</h2>
+
+  <form [formGroup]="packagingForm" (ngSubmit)="onSave()" class="admin-form">
+    <div class="form-group">
+      <label>Packaging Name</label>
+      <input type="text" formControlName="packagingName" placeholder="Enter packaging type" />
+      @if (packagingForm.get('packagingName')?.touched && packagingForm.get('packagingName')?.invalid) {
+        <small class="error">Packaging name is required</small>
+      }
+    </div>
+
+    <div class="checkbox-group">
+      <label>
+        <input type="checkbox" formControlName="isActive" />
+        Active
+      </label>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary">
+        @if (editId === -1) {
+          Add Packaging Type
+        } @else {
+          Update Packaging Type
+        }
+      </button>
+
+      @if (editId !== -1) {
+        <button type="button" class="btn-secondary" (click)="cancelEdit()">Cancel</button>
+      }
+    </div>
+  </form>
+
+  @if (message) {
+    <p class="success">{{ message }}</p>
+  }
+
+  @if (errorMessage) {
+    <p class="error-banner">{{ errorMessage }}</p>
+  }
+
+  @if (packagingTypes.length === 0) {
+    <p>No packaging types found.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Packaging Name</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (pt of packagingTypes; track pt.packagingId) {
+          <tr>
+            <td>{{ pt.packagingId }}</td>
+            <td>{{ pt.packagingName }}</td>
+            <td>
+              @if (pt.isActive) {
+                <span class="status-active">Active</span>
+              } @else {
+                <span class="status-inactive">Inactive</span>
+              }
+            </td>
+            <td class="actions-cell">
+              <button type="button" class="btn-edit" (click)="onEdit(pt)">Edit</button>
+              <button type="button" class="btn-delete" (click)="onDelete(pt.packagingId)">Delete</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

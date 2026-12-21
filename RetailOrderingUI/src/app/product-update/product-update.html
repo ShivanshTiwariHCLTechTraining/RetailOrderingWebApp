@@ -1,0 +1,104 @@
+<div class="form-page">
+  <h2>Update Product</h2>
+
+  <form [formGroup]="updateForm" (ngSubmit)="UpdateById()" class="product-form">
+    <div class="form-group">
+      <label>Product ID</label>
+      <input type="number" formControlName="productId" />
+    </div>
+
+    <div class="form-group">
+      <label>Product Name</label>
+      <input type="text" formControlName="productName" placeholder="Enter product name" />
+      @if (updateForm.get('productName')?.touched && updateForm.get('productName')?.invalid) {
+        <small class="error">Product name is required</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label>Size</label>
+      <input type="text" formControlName="size" placeholder="e.g. Medium, 500ml, 4 Pieces" />
+      @if (updateForm.get('size')?.touched && updateForm.get('size')?.invalid) {
+        <small class="error">Size is required</small>
+      }
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Price (₹)</label>
+        <input type="number" formControlName="price" />
+        @if (updateForm.get('price')?.touched && updateForm.get('price')?.invalid) {
+          <small class="error">Price must be at least 1</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label>Stock Quantity</label>
+        <input type="number" formControlName="stockQuantity" />
+        @if (updateForm.get('stockQuantity')?.touched && updateForm.get('stockQuantity')?.invalid) {
+          <small class="error">Stock cannot be negative</small>
+        }
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Brand</label>
+      <select formControlName="brandId">
+        <option [value]="0">-- Select Brand --</option>
+        @for (b of brands; track b.brandId) {
+          <option [value]="b.brandId">{{ b.brandName }}</option>
+        }
+      </select>
+      @if (updateForm.get('brandId')?.touched && updateForm.get('brandId')?.invalid) {
+        <small class="error">Brand is required</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label>Category</label>
+      <select formControlName="categoryId">
+        <option [value]="0">-- Select Category --</option>
+        @for (c of categories; track c.categoryId) {
+          <option [value]="c.categoryId">{{ c.categoryName }}</option>
+        }
+      </select>
+      @if (updateForm.get('categoryId')?.touched && updateForm.get('categoryId')?.invalid) {
+        <small class="error">Category is required</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label>Packaging Type</label>
+      <select formControlName="packagingId">
+        <option [value]="0">-- Select Packaging Type --</option>
+        @for (pt of packagingTypes; track pt.packagingId) {
+          <option [value]="pt.packagingId">{{ pt.packagingName }}</option>
+        }
+      </select>
+      @if (updateForm.get('packagingId')?.touched && updateForm.get('packagingId')?.invalid) {
+        <small class="error">Packaging type is required</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label>Image URL (optional)</label>
+      <input type="text" formControlName="imageUrl" placeholder="https://..." />
+    </div>
+
+    <div class="checkbox-group">
+      <label>
+        <input type="checkbox" formControlName="isActive" />
+        Active
+      </label>
+    </div>
+
+    @if (errorMessage) {
+      <p class="error-banner">{{ errorMessage }}</p>
+    }
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary">Update Product</button>
+      <a routerLink="/admin/products" class="btn-secondary">Cancel</a>
+    </div>
+  </form>
+</div>

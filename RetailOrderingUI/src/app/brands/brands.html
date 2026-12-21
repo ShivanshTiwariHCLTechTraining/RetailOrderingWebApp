@@ -1,0 +1,76 @@
+<div class="admin-page">
+  <h2>Manage Brands</h2>
+
+  <form [formGroup]="brandForm" (ngSubmit)="onSave()" class="admin-form">
+    <div class="form-group">
+      <label>Brand Name</label>
+      <input type="text" formControlName="brandName" placeholder="Enter brand name" />
+      @if (brandForm.get('brandName')?.touched && brandForm.get('brandName')?.invalid) {
+        <small class="error">Brand name is required</small>
+      }
+    </div>
+
+    <div class="checkbox-group">
+      <label>
+        <input type="checkbox" formControlName="isActive" />
+        Active
+      </label>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary">
+        @if (editId === -1) {
+          Add Brand
+        } @else {
+          Update Brand
+        }
+      </button>
+
+      @if (editId !== -1) {
+        <button type="button" class="btn-secondary" (click)="cancelEdit()">Cancel</button>
+      }
+    </div>
+  </form>
+
+  @if (message) {
+    <p class="success">{{ message }}</p>
+  }
+
+  @if (errorMessage) {
+    <p class="error-banner">{{ errorMessage }}</p>
+  }
+
+  @if (brands.length === 0) {
+    <p>No brands found.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Brand Name</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (b of brands; track b.brandId) {
+          <tr>
+            <td>{{ b.brandId }}</td>
+            <td>{{ b.brandName }}</td>
+            <td>
+              @if (b.isActive) {
+                <span class="status-active">Active</span>
+              } @else {
+                <span class="status-inactive">Inactive</span>
+              }
+            </td>
+            <td class="actions-cell">
+              <button type="button" class="btn-edit" (click)="onEdit(b)">Edit</button>
+              <button type="button" class="btn-delete" (click)="onDelete(b.brandId)">Delete</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>
