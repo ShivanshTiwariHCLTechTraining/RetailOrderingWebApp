@@ -1,0 +1,11 @@
+@RetailOrderingAPI_HostAddress = http://localhost:5273
+
+GET {{RetailOrderingAPI_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{RetailOrderingAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
